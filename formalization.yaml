@@ -2,21 +2,21 @@
 version: "v0.4"
 
 project:
-  name: "Durer-Counterexample-Lean4: convex polyhedra with no edge unfolding"
+  name: "Counterexamples to Dürer's conjecture and its flat variants"
   description: >-
     A computer-assisted proof that Dürer's conjecture and the strong and weak flat Dürer
     conjectures (every convex polyhedron has a net after sufficiently strong squeezing along every,
     respectively some, axis) are false, by convex polyhedra with triangular faces and no
     non-overlapping edge unfolding: an explicit rational polyhedron with 276 vertices and 548
-    triangular faces after every vertical squeeze by a factor at most 2^-32768; its bottom cap,
+    triangular faces after every vertical squeeze by a factor at most 2⁻³²⁷⁶⁸; its bottom cap,
     with 71 vertices and 137 triangular faces, as an arbitrarily flat convex cap with no net;
-    and one explicit polyhedron with 274*2^184 + 2^93 + 6 vertices that has no net after a
-    squeeze by any factor 0 < s <= 1 along any axis.
+    and one explicit polyhedron with 274·2¹⁸⁴ + 2⁹³ + 6 vertices that has no net after a
+    squeeze by any factor 0 < s ≤ 1 along any axis.
   authors:
-    - "Robert D. Barish (rbarish@ims.u-tokyo.ac.jp)"
+    - "Robert D. Barish"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Robert D. Barish (rbarish@ims.u-tokyo.ac.jp)"
+    - "Robert D. Barish"
 
 classification:
   arxiv: ["math.MG", "cs.CG"]
@@ -168,8 +168,7 @@ review:
   status: "unchecked"
   notes: >-
     The statements and proofs have not been reviewed externally. In a local Comparator run the Lean
-    kernel, NanoDa and con-ron accept the solution (39,157 declarations). Official Palomar
-    verification has not been performed.
+    kernel, NanoDa and con-ron accept the solution (39,157 declarations).
 
 alignment:
   namespace: "FlatDurer"

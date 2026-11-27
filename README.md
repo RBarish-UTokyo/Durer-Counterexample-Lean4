@@ -793,6 +793,6 @@ source-generation step is needed. Most of the build time is kernel evaluation of
 and of the table checks. `scripts/verify-comparator.sh` runs Comparator as Palomar does, with the
 toolchain's NanoDa and con-ron kernels; it needs `bwrap`. In a local run on the committed sources,
 the Lean kernel, NanoDa and con-ron accept the solution, con-ron reporting 39,157 accepted
-declarations. Official Palomar verification has not been performed.
+declarations.
 
 Licence: Apache-2.0, see `LICENSE`.
