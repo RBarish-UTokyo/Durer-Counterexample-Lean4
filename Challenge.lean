@@ -30,18 +30,26 @@ refuted (`not_durerConjecture`, `not_strongFlatDurer`, `not_weakFlatDurer`) by e
   sufficiently flat caps *do* unfold when all triangles are acute; this is the case of
   unrestricted triangles.
 
+The polyhedron of the first item has a net itself, without squeeze (`FlatDurer.squeezingDestroysNets`):
+squeezing a convex polyhedron can destroy all of its nets.  That net is a *strict* net
+(`IsStrictNet`): its tiles meet only where the faces are joined.
+
 The flat conjectures are also refuted in their weakest forms, which only ask for arbitrarily
 strong squeezes with a net (`not_strongFlatDurerArbitrarilyFlat`,
 `not_weakFlatDurerArbitrarilyFlat`).  The folk conjecture on caps is refuted in three readings:
 with one flatness threshold for all caps (`not_flatCapUniform`), as a statement about flattening a
-given cap along its axis (`not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat`), and with a
-threshold that may depend on the numbers of vertices and faces and on the smallest face angle of
-the cap (`not_flatCapShape`).
+given cap along its axis (`not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat`; the cap, a
+part of the polyhedron of the first item, and the range of squeezes are exhibited by
+`squeezedOpenCap`), and with a threshold that may depend on the numbers of vertices and faces of
+the cap and on a given positive lower bound on its face angles (`not_flatCapShape`).
 
 Everything is stated for a finite set `S` of points of Euclidean three-space, regarded as the
 vertex set of its convex hull.  A *net* is a planar layout of the faces, each face congruent to
 the original, connected along shared edges, with pairwise disjoint face interiors.  Layouts may
 touch along boundaries, and a face may even be turned over; the theorems exclude all of them.
+Where a theorem says that a net *exists* (`squeezingDestroysNets`), it is a *strict net*, the
+stronger notion in which the layout is one-to-one on the cut surface.  So every statement is made
+in its stronger form: no net of the weaker kind, or a net of the stronger kind.
 The sanity statement `FlatDurer.exists_polytope_with_net` records that nets do exist for some
 polyhedron, so that the notion is not empty.
 -/
@@ -110,6 +118,24 @@ no two triangles overlap. -/
 /-- The surface `F` can be developed in one piece, but every such development overlaps. -/
 @[expose] def HasNoNet (F : Finset (Finset E3)) : Prop :=
   (∃ φ, IsDevelopment F φ ∧ IsConnected F φ) ∧ ∀ φ, ¬ IsNet F φ
+
+/-! ## Strict nets -/
+
+/-- The corner `p` of `T` and the corner `p` of `T'` are one corner of the cut surface: the two
+triangles are joined by a chain of hinges between triangles of `F` that all have the corner `p`. -/
+@[expose] def SameCorner (F : Finset (Finset E3)) (φ : Finset E3 → E3 → E2) (p : E3)
+    (T T' : Finset E3) : Prop :=
+  Relation.ReflTransGen (fun A B => A ∈ F ∧ B ∈ F ∧ p ∈ A ∧ p ∈ B ∧ Hinged φ A B) T T'
+
+/-- A *strict net* of the triangulated surface `F`: a net in which two different tiles meet only
+where their triangles are joined, that is, within the convex hull of the images of the corners
+that the two triangles share as corners of the cut surface (a common hinge edge, one common
+corner, or nothing).  The layout is then one-to-one on the cut surface, as for an edge unfolding
+to a simple polygon; in a net, tiles may also touch along their boundaries. -/
+@[expose] def IsStrictNet (F : Finset (Finset E3)) (φ : Finset E3 → E3 → E2) : Prop :=
+  IsNet F φ ∧ ∀ T ∈ F, ∀ T' ∈ F, T ≠ T' →
+    tile φ T ∩ tile φ T' ⊆
+      convexHull ℝ (φ T '' {p : E3 | p ∈ T ∧ p ∈ T' ∧ SameCorner F φ p T T'})
 
 /-! ## Flattening along an axis -/
 
@@ -223,8 +249,9 @@ within `Φ k m θ` of its axis, has a net. -/
 
 /-- **Fixed-axis flat Dürer.**  There is a convex polyhedron with 276 vertices, rational
 coordinates and triangular faces such that, after compressing it vertically by any factor
-`0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again such a polyhedron, with 548 faces, and has no net.  Taking a rational `s`
-gives an explicit rational counterexample to Dürer's conjecture. -/
+`0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again a convex polyhedron with triangular faces, 548 of them, and
+has no net.  The squeeze by a rational `s` has rational coordinates again, and is then an explicit
+rational counterexample to Dürer's conjecture. -/
 theorem fixedAxisClosed :
     ∃ S : Finset E3, S.card = 276 ∧ (∀ p ∈ S, ∀ i, ∃ q : ℚ, p i = (q : ℝ)) ∧
       IsTriangulatedPolytope S ∧
@@ -279,15 +306,15 @@ theorem not_weakFlatDurerArbitrarilyFlat : ¬ WeakFlatDurerArbitrarilyFlat := by
 theorem not_flatCapUniform : ¬ FlatCapUniform := by
   sorry
 
-/-- **Flattening a convex cap along its axis need not produce a net.** -/
+/-- **Flattening a convex cap along its axis need not produce a net.**  The cap and the squeezes without a net are exhibited by `squeezedOpenCap`. -/
 theorem not_flatCapSqueeze : ¬ FlatCapSqueeze := by
   sorry
 
-/-- **Flattening a convex cap along its axis need not produce a net, even in the weakest form**: some cap has no net after any squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸`. -/
+/-- **Flattening a convex cap along its axis need not produce a net, even in the weakest form.**  The cap and the squeezes without a net are exhibited by `squeezedOpenCap`. -/
 theorem not_flatCapSqueezeArbitrarilyFlat : ¬ FlatCapSqueezeArbitrarilyFlat := by
   sorry
 
-/-- **No flatness threshold depending on the numbers of vertices and faces and on the smallest face angle makes convex caps unfold.** -/
+/-- **No flatness threshold depending on the numbers of vertices and faces and on a given positive lower bound on the face angles makes convex caps unfold.** -/
 theorem not_flatCapShape : ¬ FlatCapShape := by
   sorry
 
@@ -295,6 +322,28 @@ theorem not_flatCapShape : ¬ FlatCapShape := by
 is satisfiable and the statements above are not vacuous. -/
 theorem exists_polytope_with_net :
     ∃ S : Finset E3, IsTriangulatedPolytope S ∧ ∃ φ, IsNet (faces S) φ := by
+  sorry
+
+/-- **Squeezing can destroy nets.**  There is a convex polyhedron with 276 vertices, rational
+coordinates and 548 triangular faces that has a strict net, while every vertical squeeze of it by a
+factor `0 < s ≤ 2⁻³²⁷⁶⁸` is again a convex polyhedron with triangular faces and has no net at all. -/
+theorem squeezingDestroysNets :
+    ∃ S : Finset E3, S.card = 276 ∧ (∀ p ∈ S, ∀ i, ∃ q : ℚ, p i = (q : ℝ)) ∧
+      IsTriangulatedPolytope S ∧ (faces S).card = 548 ∧ (∃ φ, IsStrictNet (faces S) φ) ∧
+      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
+        IsTriangulatedPolytope (squeezed S e₃ s) ∧ HasNoNet (faces (squeezed S e₃ s)) := by
+  sorry
+
+/-- **A convex cap whose squeezes have no net.**  The polyhedron of `fixedAxisClosed` has a convex
+cap with 71 of its 276 vertices and 137 triangular faces such that, after squeezing along the axis
+of the cap by any factor `0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again a convex cap and has no net.  This
+is the cap, and the range of squeezes, behind `not_flatCapSqueeze` and
+`not_flatCapSqueezeArbitrarilyFlat`. -/
+theorem squeezedOpenCap :
+    ∃ (S : Finset E3) (n : E3) (c : ℝ), S.card = 276 ∧ IsTriangulatedPolytope S ∧ ‖n‖ = 1 ∧
+      IsCap S n c ∧ (S.filter fun p => c ≤ inner ℝ n p).card = 71 ∧ (capFaces S n c).card = 137 ∧
+      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
+        IsCap (squeezed S n s) n (s * c) ∧ HasNoNet (capFaces (squeezed S n s) n (s * c)) := by
   sorry
 
 end FlatDurer

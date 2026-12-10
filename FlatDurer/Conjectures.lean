@@ -17,9 +17,9 @@ one of the squeezed 276-vertex polyhedra.  The same polyhedra refute the forms t
 arbitrarily strong squeezes with a net (`ConjectureDefs.lean`).  The three forms of the flat cap
 conjecture are refuted by the cap below `ABD`: the uniform form by the caps of
 `Final.final_arbitrarilyFlatOpenCap`, the squeeze forms by the squeezes of that cap, and the form
-whose threshold depends on the number of vertices and faces and on the smallest face angle by the
-same squeezes, whose 71 vertices, 137 faces and lower bound on the face angles (`geom_cap_angles`)
-do not change.
+whose threshold depends on the number of vertices and faces and on a lower bound on the face angles
+by the same squeezes, whose 71 vertices, 137 faces and lower bound on the face angles
+(`geom_cap_angles`) do not change.  `squeezedOpenCap'` exhibits the cap and its squeezes.
 -/
 
 namespace FlatDurer
@@ -102,6 +102,24 @@ theorem capSqueeze_hasNoNet {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 
   rw [squeezed_capAxis, mul_zero, geom_capFaces_squeezed hs0]
   exact Final.cell_hasNoNet' (by norm_num) hs0 hs
 
+/-- The cap below `ABD`, with 71 of the 276 vertices and 137 faces: its squeezes along its axis by
+`0 < s ≤ 2⁻³²⁷⁶⁸` are convex caps without a net. -/
+theorem squeezedOpenCap' :
+    ∃ (S : Finset E3) (n : E3) (c : ℝ), S.card = 276 ∧ IsTriangulatedPolytope S ∧ ‖n‖ = 1 ∧
+      IsCap S n c ∧ (S.filter fun p => c ≤ inner ℝ n p).card = 71 ∧ (capFaces S n c).card = 137 ∧
+      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
+        IsCap (squeezed S n s) n (s * c) ∧ HasNoNet (capFaces (squeezed S n s) n (s * c)) := by
+  refine ⟨solid, capAxis, 0, geom_solid_card, solid_isTriangulatedPolytope, geom_norm_capAxis,
+    solid_isCap, ?_, ?_, ?_⟩
+  · have := geom_cap_vertices_card (s := 1) one_pos
+    rwa [Final.squeezed_one'] at this
+  · have := geom_capFaces_card (s := 1) one_pos
+    rwa [Final.squeezed_one'] at this
+  · intro s hs0 hs
+    refine ⟨?_, capSqueeze_hasNoNet hs0 hs⟩
+    rw [squeezed_capAxis, mul_zero]
+    exact geom_squeezed_isCap hs0
+
 /-- Flattening a cap: refuted even in its weakest form, by the cap below `ABD`. -/
 theorem not_flatCapSqueezeArbitrarilyFlat' : ¬ FlatCapSqueezeArbitrarilyFlat := by
   intro h
@@ -118,8 +136,8 @@ theorem not_flatCapSqueeze' : ¬ FlatCapSqueeze := by
   obtain ⟨s₁, hs₁, H⟩ := h S n c hP hn hcap
   exact ⟨min s₀ s₁, lt_min hs₀ hs₁, min_le_left _ _, H _ (lt_min hs₀ hs₁) (min_le_right _ _)⟩
 
-/-- Threshold depending on the numbers of vertices and faces and on the smallest face angle:
-refuted by the squeezes of the cap below `ABD`. -/
+/-- Threshold depending on the numbers of vertices and faces and on a lower bound on the face
+angles: refuted by the squeezes of the cap below `ABD`. -/
 theorem not_flatCapShape' : ¬ FlatCapShape := by
   rintro ⟨Φ, hΦ, H⟩
   obtain ⟨θ₀, hθ₀, hang⟩ := geom_cap_angles

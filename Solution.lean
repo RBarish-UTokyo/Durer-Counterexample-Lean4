@@ -10,7 +10,8 @@ public section
 The statements below are, word for word, those of `Challenge.lean`.  The proofs are
 assembled in `FlatDurer/Final.lean` (fixed axis, cap, sanity check),
 `FlatDurer/AllAxes/Main.lean` (every axis) and `FlatDurer/Conjectures.lean` (the conjectures)
-from the parts `Geometry`, `Forest`, `Reduction`, `Certificate`, `Analysis` and `AllAxes`.
+from the parts `Geometry`, `Forest`, `Reduction`, `Certificate`, `Analysis` and `AllAxes`; the strict net of the
+unsqueezed polyhedron is in `FlatDurer/Nets/Net.lean`.
 -/
 
 namespace FlatDurer
@@ -18,8 +19,9 @@ namespace FlatDurer
 
 /-- **Fixed-axis flat Dürer.**  There is a convex polyhedron with 276 vertices, rational
 coordinates and triangular faces such that, after compressing it vertically by any factor
-`0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again such a polyhedron, with 548 faces, and has no net.  Taking a rational `s`
-gives an explicit rational counterexample to Dürer's conjecture. -/
+`0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again a convex polyhedron with triangular faces, 548 of them, and
+has no net.  The squeeze by a rational `s` has rational coordinates again, and is then an explicit
+rational counterexample to Dürer's conjecture. -/
 theorem fixedAxisClosed :
     ∃ S : Finset E3, S.card = 276 ∧ (∀ p ∈ S, ∀ i, ∃ q : ℚ, p i = (q : ℝ)) ∧
       IsTriangulatedPolytope S ∧
@@ -74,15 +76,15 @@ theorem not_weakFlatDurerArbitrarilyFlat : ¬ WeakFlatDurerArbitrarilyFlat := by
 theorem not_flatCapUniform : ¬ FlatCapUniform := by
   exact Conjectures.not_flatCapUniform'
 
-/-- **Flattening a convex cap along its axis need not produce a net.** -/
+/-- **Flattening a convex cap along its axis need not produce a net.**  The cap and the squeezes without a net are exhibited by `squeezedOpenCap`. -/
 theorem not_flatCapSqueeze : ¬ FlatCapSqueeze := by
   exact Conjectures.not_flatCapSqueeze'
 
-/-- **Flattening a convex cap along its axis need not produce a net, even in the weakest form**: some cap has no net after any squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸`. -/
+/-- **Flattening a convex cap along its axis need not produce a net, even in the weakest form.**  The cap and the squeezes without a net are exhibited by `squeezedOpenCap`. -/
 theorem not_flatCapSqueezeArbitrarilyFlat : ¬ FlatCapSqueezeArbitrarilyFlat := by
   exact Conjectures.not_flatCapSqueezeArbitrarilyFlat'
 
-/-- **No flatness threshold depending on the numbers of vertices and faces and on the smallest face angle makes convex caps unfold.** -/
+/-- **No flatness threshold depending on the numbers of vertices and faces and on a given positive lower bound on the face angles makes convex caps unfold.** -/
 theorem not_flatCapShape : ¬ FlatCapShape := by
   exact Conjectures.not_flatCapShape'
 
@@ -91,5 +93,27 @@ is satisfiable and the statements above are not vacuous. -/
 theorem exists_polytope_with_net :
     ∃ S : Finset E3, IsTriangulatedPolytope S ∧ ∃ φ, IsNet (faces S) φ := by
   exact Final.final_exists_polytope_with_net
+
+/-- **Squeezing can destroy nets.**  There is a convex polyhedron with 276 vertices, rational
+coordinates and 548 triangular faces that has a strict net, while every vertical squeeze of it by a
+factor `0 < s ≤ 2⁻³²⁷⁶⁸` is again a convex polyhedron with triangular faces and has no net at all. -/
+theorem squeezingDestroysNets :
+    ∃ S : Finset E3, S.card = 276 ∧ (∀ p ∈ S, ∀ i, ∃ q : ℚ, p i = (q : ℝ)) ∧
+      IsTriangulatedPolytope S ∧ (faces S).card = 548 ∧ (∃ φ, IsStrictNet (faces S) φ) ∧
+      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
+        IsTriangulatedPolytope (squeezed S e₃ s) ∧ HasNoNet (faces (squeezed S e₃ s)) := by
+  exact Nets.final_squeezingDestroysNets
+
+/-- **A convex cap whose squeezes have no net.**  The polyhedron of `fixedAxisClosed` has a convex
+cap with 71 of its 276 vertices and 137 triangular faces such that, after squeezing along the axis
+of the cap by any factor `0 < s ≤ 2⁻³²⁷⁶⁸`, the result is again a convex cap and has no net.  This
+is the cap, and the range of squeezes, behind `not_flatCapSqueeze` and
+`not_flatCapSqueezeArbitrarilyFlat`. -/
+theorem squeezedOpenCap :
+    ∃ (S : Finset E3) (n : E3) (c : ℝ), S.card = 276 ∧ IsTriangulatedPolytope S ∧ ‖n‖ = 1 ∧
+      IsCap S n c ∧ (S.filter fun p => c ≤ inner ℝ n p).card = 71 ∧ (capFaces S n c).card = 137 ∧
+      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
+        IsCap (squeezed S n s) n (s * c) ∧ HasNoNet (capFaces (squeezed S n s) n (s * c)) := by
+  exact Conjectures.squeezedOpenCap'
 
 end FlatDurer

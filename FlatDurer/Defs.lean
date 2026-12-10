@@ -80,6 +80,24 @@ no two triangles overlap. -/
 @[expose] def HasNoNet (F : Finset (Finset E3)) : Prop :=
   (∃ φ, IsDevelopment F φ ∧ IsConnected F φ) ∧ ∀ φ, ¬ IsNet F φ
 
+/-! ## Strict nets -/
+
+/-- The corner `p` of `T` and the corner `p` of `T'` are one corner of the cut surface: the two
+triangles are joined by a chain of hinges between triangles of `F` that all have the corner `p`. -/
+@[expose] def SameCorner (F : Finset (Finset E3)) (φ : Finset E3 → E3 → E2) (p : E3)
+    (T T' : Finset E3) : Prop :=
+  Relation.ReflTransGen (fun A B => A ∈ F ∧ B ∈ F ∧ p ∈ A ∧ p ∈ B ∧ Hinged φ A B) T T'
+
+/-- A *strict net* of the triangulated surface `F`: a net in which two different tiles meet only
+where their triangles are joined, that is, within the convex hull of the images of the corners
+that the two triangles share as corners of the cut surface (a common hinge edge, one common
+corner, or nothing).  The layout is then one-to-one on the cut surface, as for an edge unfolding
+to a simple polygon; in a net, tiles may also touch along their boundaries. -/
+@[expose] def IsStrictNet (F : Finset (Finset E3)) (φ : Finset E3 → E3 → E2) : Prop :=
+  IsNet F φ ∧ ∀ T ∈ F, ∀ T' ∈ F, T ≠ T' →
+    tile φ T ∩ tile φ T' ⊆
+      convexHull ℝ (φ T '' {p : E3 | p ∈ T ∧ p ∈ T' ∧ SameCorner F φ p T T'})
+
 /-! ## Flattening along an axis -/
 
 /-- Compression by the factor `s` along the unit vector `u`: the component along `u` is multiplied

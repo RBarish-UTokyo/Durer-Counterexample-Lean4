@@ -24,7 +24,8 @@ conjecture (`DurerConjecture`), and all three are proved false:
 
 * **Strong flat Dürer, and Dürer.** A convex polyhedron with 276 vertices and 548 triangular faces,
   with rational coordinates, whose every vertical squeeze by a factor `0 < s ≤ 2⁻³²⁷⁶⁸` is again
-  such a polyhedron and has no net.
+  a convex polyhedron with 548 triangular faces and has no net. The squeezes by rational factors
+  have rational coordinates again.
 * **Weak flat Dürer.** One convex polyhedron with `274·2¹⁸⁴ + 2⁹³ + 6 ≈ 6.7·10⁵⁷` vertices with
   rational coordinates and `548·2¹⁸⁴ + 2⁹⁴ + 8 ≈ 1.3·10⁵⁸` triangular faces that has no net after
   a squeeze by any factor `0 < s ≤ 1` along any axis.
@@ -33,18 +34,27 @@ conjecture (`DurerConjecture`), and all three are proved false:
   triangular faces, all face normals within `δ` of its axis, with no net. The caps are the bottom
   caps of the squeezes above, with all face normals within `arctan(5 · 2⁻¹⁶ · s)` of the axis.
 
+**Squeezing can destroy nets.** The 276-vertex polyhedron of the first item has a net itself, without
+squeeze (`squeezingDestroysNets`): squeezing a convex polyhedron can destroy all of its nets. That
+net is a *strict* net (`IsStrictNet`): its tiles meet only where the faces are joined, so it is an
+edge unfolding to a simple polygon. Every statement is thus made in its stronger form: where a net
+is shown not to exist, tiles would even be allowed to touch; where one is shown to exist, they do not.
+
 The flat Dürer conjectures are also refuted in their weakest forms, which only ask for a net after
 arbitrarily strong squeezes. The folk conjecture on caps is refuted in three readings: with one
 flatness threshold (an angle bound on the face normals) for all caps, as a statement about
-squeezing a given cap along its axis, sufficiently or arbitrarily strongly, and with a threshold that may depend on the numbers of vertices and faces and on the
-smallest face angle of the cap. All of these readings are stated as definitions in
-`Challenge.lean`.
+squeezing a given cap along its axis, sufficiently or arbitrarily strongly, and with a threshold
+that may depend on the numbers of vertices and faces of the cap and on a given positive lower
+bound on all of its face angles. All of these readings are stated as definitions in
+`Challenge.lean`. The cap behind the second reading is exhibited by `squeezedOpenCap`: a cap with
+71 of the 276 vertices and 137 faces whose squeezes along its axis by every `0 < s ≤ 2⁻³²⁷⁶⁸` are
+convex caps without a net.
 
-**Status: all thirteen theorems of `Challenge.lean` are proved,** including every vertex and face
+**Status: all fifteen theorems of `Challenge.lean` are proved,** including every vertex and face
 count above. `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for each of them;
 there is no `sorry`, `native_decide`, `implemented_by` or custom axiom outside the statement file
 `Challenge.lean`. In a local run of Comparator, the Lean kernel and the independent kernels NanoDa
-and con-ron accept the solution (39,157 declarations; see [Checking](#checking)).
+and con-ron accept the solution (40,062 declarations; see [Checking](#checking)).
 
 **This is a computer-assisted proof.** Its central step is a finite statement about one 71-vertex
 surface (the *template*): every way of cutting it along a forest of edges forces an overlap. That
@@ -63,21 +73,26 @@ vertex set `S`; `squeezed S u s` is the image of `S` under the squeeze along `u`
 
 | Theorem | Content | Status |
 |---|---|---|
-| `fixedAxisClosed` | A polyhedron with 276 rational vertices and only triangular faces (548 of them) has no net after any vertical squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸`. | proved |
+| `fixedAxisClosed` | A polyhedron with 276 rational vertices and only triangular faces: every vertical squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸` is again a convex polyhedron with triangular faces, 548 of them, and has no net. A rational `s` gives a rational counterexample. | proved |
 | `oneSolidAllAxes` | One polyhedron with `274·2¹⁸⁴ + 2⁹³ + 6` rational vertices and `548·2¹⁸⁴ + 2⁹⁴ + 8` triangular faces has no net after a squeeze by any `0 < s ≤ 1` along any axis. | proved |
 | `arbitrarilyFlatOpenCap` | For every `δ > 0` there is a convex cap with 71 vertices and 137 triangular faces, all face normals within `δ` of its axis, with no net. | proved |
 | `not_strongFlatDurer` | `¬ StrongFlatDurer`: not every polyhedron has a net after sufficiently strong squeezes along every axis. | proved |
 | `not_weakFlatDurer` | `¬ WeakFlatDurer`: not every polyhedron has an axis along which sufficiently strong squeezes have a net. | proved |
 | `not_durerConjecture` | `¬ DurerConjecture`: not every convex polyhedron with triangular faces has a net. | proved |
 | `not_strongFlatDurerArbitrarilyFlat` | Some polyhedron has an axis along which no squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸` has a net. | proved |
-| `not_weakFlatDurerArbitrarilyFlat` | Some polyhedron has no net after any squeeze along any axis. | proved |
+| `not_weakFlatDurerArbitrarilyFlat` | Some polyhedron has no net after any squeeze by `0 < s ≤ 1` along any axis. | proved |
 | `not_flatCapUniform` | No single flatness threshold makes convex caps unfold. | proved |
-| `not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat` | Flattening a convex cap along its axis need not produce a net, even at arbitrarily strong squeezes. | proved |
-| `not_flatCapShape` | No threshold depending on the numbers of vertices and faces and the smallest face angle makes caps unfold. | proved |
+| `not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat` | Flattening a convex cap along its axis need not produce a net, even at arbitrarily strong squeezes. The cap is exhibited by `squeezedOpenCap`. | proved |
+| `not_flatCapShape` | No threshold depending on the numbers of vertices and faces and on a given positive lower bound on the face angles makes caps unfold. | proved |
 | `exists_polytope_with_net` | Sanity: some polyhedron with triangular faces does have a net. | proved |
+| `squeezingDestroysNets` | The 276-vertex polyhedron of `fixedAxisClosed` has a strict net, while its vertical squeezes by `0 < s ≤ 2⁻³²⁷⁶⁸` have no net at all. | proved |
+| `squeezedOpenCap` | The 276-vertex polyhedron of `fixedAxisClosed` has a convex cap with 71 of its vertices and 137 triangular faces whose squeezes along its axis by `0 < s ≤ 2⁻³²⁷⁶⁸` are convex caps and have no net. | proved |
 
 `HasNoNet F` says that a connected development of the faces `F` exists and that every connected
-development has two faces with intersecting interiors.
+development has two faces with intersecting interiors. `IsStrictNet F φ` says that `φ` is a net and
+that two different tiles meet only within the convex hull of the images of the corners that their
+faces share as corners of the cut surface (`SameCorner`: the two faces are joined by a chain of
+hinges between faces that all have that corner): a common hinge edge, one common corner, or nothing.
 
 ## The construction
 
@@ -144,6 +159,26 @@ this into an actual overlap for every squeeze `0 < s ≤ 2⁻³²⁷⁶⁸`. On 
 shows that in any connected layout of all 548 faces, one of the four copies of the template is
 connected through its own edges: otherwise at least eight pieces would have to be joined through
 the six edges of the tetrahedron. That copy is laid out like a free-standing roof, and overlaps.
+
+### The net of the unsqueezed solid
+
+The solid itself, the squeeze by `s = 1`, has a net (`squeezingDestroysNets`). The net was found by
+a computer search. `FlatDurer/Nets/Data.lean` records it as a tree of the 548 faces, each face laid
+out from its parent across a shared edge, together with 768-bit fixed-point enclosures of the 550
+positions of laid-out vertices. The kernel checks by evaluation (`decide +kernel`) that the tree
+uses the edges of the solid, that each enclosure follows from the exact rational coordinates and
+from the enclosures before it, and that every two laid-out faces are separated by a coordinate
+direction or by the line of an edge of one of them (149,878 pairs). `Nets/Layout.lean` turns these
+checks into statements about the exact layout, and `Nets/Net.lean` concludes that it is a net.
+
+The net is strict. The separation test is strict: the boxes of two faces are strictly apart, or the
+line of an edge leaves every corner of the other face strictly on its far side, except for a corner
+that is the same laid-out vertex (the same image id) as an end of that edge. The kernel also checks
+that no laid-out vertex is created by two faces. `Nets/Strict.lean` concludes that two tiles meet
+only in the positions of laid-out vertices that they share, and that two faces sharing a laid-out
+vertex are joined by a chain of hinged faces around it; `Nets/Net.lean` assembles `IsStrictNet`.
+Together with `fixedAxisClosed`, the same solid has a strict net and loses every net under every
+vertical squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸`.
 
 ### The polyhedron for every axis
 
@@ -715,6 +750,10 @@ wording in the following ways, each of which makes them stronger or leaves them 
   Developments may also keep cycles of hinges or turn faces over; the theorems exclude those too.
 * **Strict overlap.** The conclusion is that two different faces have intersecting *interiors*.
   Layouts that only touch along boundaries count as nets.
+* **Strict nets where a net is asserted.** The one statement that asserts a net of an explicit
+  polyhedron (`squeezingDestroysNets`) asserts a *strict* net (`IsStrictNet`), in which tiles meet
+  only where the faces are joined. This is the planar polygon of the standard problem; a net in the
+  wider sense above need not be one.
 * **Triangular faces only.** `IsFace` requires every other vertex strictly on one side of the face
   plane, so no two adjacent faces are coplanar and every hinge is a true edge.
 * **Polyhedron as a finite point set.** `IsTriangulatedPolytope S`: every point of `S` is an extreme
@@ -738,7 +777,10 @@ documentation, including this README, `formalization.yaml` and the `Challenge.le
 template, a common CaDiCaL proof was converted by drat-trim into an LRAT certificate, which is
 checked by the Lean 4 kernel. The programs that produced the certificate data and coordinate tables
 are not part of this repository; the files they produced are checked by the Lean kernel like all
-other files.
+other files. The net of the unsqueezed solid (`squeezingDestroysNets`) was found by a computer search
+conducted by Claude Opus 5.5 at the request of the author, and formalized by Claude Opus 5.5.
+That this net is strict (`IsStrictNet`, `FlatDurer/Nets/Strict.lean`) was formalized by Claude
+Fable 5.2 at the request of the author.
 
 ## Literature
 
@@ -755,15 +797,16 @@ other files.
   along a *pseudo*-edge graph, by a first-order obstruction for nearly flat caps.
 * E. D. Demaine, J. O'Rourke, *Updates to Chapter 22, Section 22.1* of *Geometric Folding Algorithms*
   (2025), <https://www.gfalop.org/updates/22.1.pdf>.
-* As of 2026 the literature describes the problem as open, for instance J. O'Rourke, *Prismatoid
-  band-unfolding revisited*, arXiv:2603.09813.
+* The literature describes the problem as open, for instance J. O'Rourke, *Dürer's problem*, in
+  *Shaping Space* (ed. M. Senechal), Springer, 2013, pp. 77–86,
+  <https://doi.org/10.1007/978-0-387-92714-5_6>, and J. O'Rourke, *Unfolding polyhedra*, CCCG 2019.
 
 ## Repository
 
 | Path | Content | Lines |
 |---|---|---:|
-| `Challenge.lean` | The statements and definitions. Imports Mathlib only. | 300 |
-| `Solution.lean` | The same statements, proved. | 95 |
+| `Challenge.lean` | The statements and definitions. Imports Mathlib only. | 349 |
+| `Solution.lean` | The same statements, proved. | 119 |
 | `FlatDurer/Defs.lean`, `Coordinates.lean`, `CoordinateChecks.lean`, `Blueprint.lean`, `RobustDefs.lean` | Definitions, coordinate tables, kernel-checked table facts, shared definitions | 1,200 |
 | `FlatDurer/Geometry/` | The squeezed solid is a triangulated polytope with exactly the listed 548 faces; the 71-vertex, 137-face cap and its face angles | 2,400 |
 | `FlatDurer/Reduction/` | Counting argument, layouts exist, the simplex net | 1,800 |
@@ -771,6 +814,7 @@ other files.
 | `FlatDurer/Certificate/` | Verified LRAT checker and the certificate data (exact and robust) | 70,800 |
 | `FlatDurer/Analysis/` | First-order motion and explicit bounds: a witness forces an overlap | 3,800 |
 | `FlatDurer/AllAxes/` | The polyhedron for every axis, its vertex and face counts and rational coordinates, and the robust analysis | 13,800 |
+| `FlatDurer/Nets/` | A strict net of the unsqueezed solid: layout data, its exact checks in the kernel, and the proof that the layout is a net and that it is strict | 5,500 |
 | `FlatDurer/Final.lean` | Assembly of the fixed-axis, cap and sanity theorems | 98 |
 | `FlatDurer/ConjectureDefs.lean`, `FlatDurer/Conjectures.lean` | The further forms of the conjectures, and all conjectures refuted | 210 |
 | `comparator.json`, `formalization.yaml` | Comparator configuration and project metadata | |
@@ -792,7 +836,8 @@ The committed Lean files, including the certificate data, are the only inputs; n
 source-generation step is needed. Most of the build time is kernel evaluation of the certificate
 and of the table checks. `scripts/verify-comparator.sh` runs Comparator as Palomar does, with the
 toolchain's NanoDa and con-ron kernels; it needs `bwrap`. In a local run on the committed sources,
-the Lean kernel, NanoDa and con-ron accept the solution, con-ron reporting 39,157 accepted
-declarations.
+the Lean kernel, NanoDa and con-ron accept the solution, con-ron reporting 40,062 accepted
+declarations. With its default of one worker per hardware thread, con-ron needed about 5 GB of
+memory on a machine with two threads.
 
 Licence: Apache-2.0, see `LICENSE`.

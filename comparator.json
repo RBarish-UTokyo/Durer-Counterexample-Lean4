@@ -14,7 +14,9 @@
     "FlatDurer.not_flatCapSqueeze",
     "FlatDurer.not_flatCapSqueezeArbitrarilyFlat",
     "FlatDurer.not_flatCapShape",
-    "FlatDurer.exists_polytope_with_net"
+    "FlatDurer.exists_polytope_with_net",
+    "FlatDurer.squeezingDestroysNets",
+    "FlatDurer.squeezedOpenCap"
   ],
   "definition_names": [
     "FlatDurer.E3",
@@ -29,6 +31,8 @@
     "FlatDurer.Overlaps",
     "FlatDurer.IsNet",
     "FlatDurer.HasNoNet",
+    "FlatDurer.SameCorner",
+    "FlatDurer.IsStrictNet",
     "FlatDurer.squeeze",
     "FlatDurer.squeezed",
     "FlatDurer.e₃",

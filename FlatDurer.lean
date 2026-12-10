@@ -14,3 +14,4 @@ public import FlatDurer.Final
 public import FlatDurer.AllAxes.Main
 public import FlatDurer.ConjectureDefs
 public import FlatDurer.Conjectures
+public import FlatDurer.Nets.Net
