@@ -41,14 +41,14 @@ edge unfolding to a simple polygon. Every statement is thus made in its stronger
 is shown not to exist, tiles would even be allowed to touch; where one is shown to exist, they do not.
 
 The flat Dürer conjectures are also refuted in their weakest forms, which only ask for a net after
-arbitrarily strong squeezes. The folk conjecture on caps is refuted in three readings: with one
-flatness threshold (an angle bound on the face normals) for all caps, as a statement about
-squeezing a given cap along its axis, sufficiently or arbitrarily strongly, and with a threshold
-that may depend on the numbers of vertices and faces of the cap and on a given positive lower
-bound on all of its face angles. All of these readings are stated as definitions in
-`Challenge.lean`. The cap behind the second reading is exhibited by `squeezedOpenCap`: a cap with
-71 of the 276 vertices and 137 faces whose squeezes along its axis by every `0 < s ≤ 2⁻³²⁷⁶⁸` are
-convex caps without a net.
+arbitrarily strong squeezes. For caps, no flatness threshold guarantees a net: neither one
+threshold (an angle bound on the face normals) for all caps, nor squeezing a given cap along its
+axis, sufficiently or arbitrarily strongly, nor a threshold that may depend on the numbers of
+vertices and faces of the cap and on a given positive lower bound on all of its face angles.
+The three statements that are refuted here are stated as definitions in `Challenge.lean`. The
+cap behind the second one is exhibited by `squeezedOpenCap`: a cap with 71 of the 276 vertices
+and 137 faces whose squeezes along its axis by every `0 < s ≤ 2⁻³²⁷⁶⁸` are convex caps without
+a net.
 
 **Status: all fifteen theorems of `Challenge.lean` are proved,** including every vertex and face
 count above. `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for each of them;
@@ -807,16 +807,16 @@ Fable 5.2 at the request of the author.
 |---|---|---:|
 | `Challenge.lean` | The statements and definitions. Imports Mathlib only. | 349 |
 | `Solution.lean` | The same statements, proved. | 119 |
-| `FlatDurer/Defs.lean`, `Coordinates.lean`, `CoordinateChecks.lean`, `Blueprint.lean`, `RobustDefs.lean` | Definitions, coordinate tables, kernel-checked table facts, shared definitions | 1,200 |
+| `FlatDurer/Defs.lean`, `Coordinates.lean`, `CoordinateChecks.lean`, `Blueprint.lean`, `RobustDefs.lean` | Definitions, coordinate tables, kernel-checked table facts, shared definitions | 1,300 |
 | `FlatDurer/Geometry/` | The squeezed solid is a triangulated polytope with exactly the listed 548 faces; the 71-vertex, 137-face cap and its face angles | 2,400 |
 | `FlatDurer/Reduction/` | Counting argument, layouts exist, the simplex net | 1,800 |
 | `FlatDurer/Forest/` | Cuts of a connected layout form a forest rooted on the rim | 900 |
 | `FlatDurer/Certificate/` | Verified LRAT checker and the certificate data (exact and robust) | 70,800 |
 | `FlatDurer/Analysis/` | First-order motion and explicit bounds: a witness forces an overlap | 3,800 |
 | `FlatDurer/AllAxes/` | The polyhedron for every axis, its vertex and face counts and rational coordinates, and the robust analysis | 13,800 |
-| `FlatDurer/Nets/` | A strict net of the unsqueezed solid: layout data, its exact checks in the kernel, and the proof that the layout is a net and that it is strict | 5,500 |
+| `FlatDurer/Nets/` | A strict net of the unsqueezed solid: layout data, its exact checks in the kernel, and the proof that the layout is a net and that it is strict | 5,000 |
 | `FlatDurer/Final.lean` | Assembly of the fixed-axis, cap and sanity theorems | 98 |
-| `FlatDurer/ConjectureDefs.lean`, `FlatDurer/Conjectures.lean` | The further forms of the conjectures, and all conjectures refuted | 210 |
+| `FlatDurer/ConjectureDefs.lean`, `FlatDurer/Conjectures.lean` | The further forms of the conjectures, and all conjectures refuted | 230 |
 | `comparator.json`, `formalization.yaml` | Comparator configuration and project metadata | |
 | `images/`, `models/` | The figures of this README (SVG) and the 3D models (ASCII STL) | |
 | `scripts/verify-comparator.sh` | Runs Comparator with the toolchain's independent kernels | |

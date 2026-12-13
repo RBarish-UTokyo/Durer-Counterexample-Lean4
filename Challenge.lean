@@ -36,12 +36,12 @@ squeezing a convex polyhedron can destroy all of its nets.  That net is a *stric
 
 The flat conjectures are also refuted in their weakest forms, which only ask for arbitrarily
 strong squeezes with a net (`not_strongFlatDurerArbitrarilyFlat`,
-`not_weakFlatDurerArbitrarilyFlat`).  The folk conjecture on caps is refuted in three readings:
-with one flatness threshold for all caps (`not_flatCapUniform`), as a statement about flattening a
-given cap along its axis (`not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat`; the cap, a
-part of the polyhedron of the first item, and the range of squeezes are exhibited by
-`squeezedOpenCap`), and with a threshold that may depend on the numbers of vertices and faces of
-the cap and on a given positive lower bound on its face angles (`not_flatCapShape`).
+`not_weakFlatDurerArbitrarilyFlat`).  For caps, no flatness threshold guarantees a net: neither
+one threshold for all caps (`not_flatCapUniform`), nor flattening a given cap along its axis
+(`not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat`; the cap, a part of the polyhedron of
+the first item, and the range of squeezes are exhibited by `squeezedOpenCap`), nor a threshold
+that may depend on the numbers of vertices and faces of the cap and on a given positive lower
+bound on its face angles (`not_flatCapShape`).
 
 Everything is stated for a finite set `S` of points of Euclidean three-space, regarded as the
 vertex set of its convex hull.  A *net* is a planar layout of the faces, each face congruent to
