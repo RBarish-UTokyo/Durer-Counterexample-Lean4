@@ -11,7 +11,7 @@ Every point `w = (ξ, 0)` of the octagon `Ω₁` is a convex combination of the 
 corners of a cell face or an apex face.
 
 * `ξ₁ > 2` (and the three symmetric cases): fan of the apex over the side points;
-* `ξ ∈ [-2, 2]²`: in the lattice square `Q` containing `ξ` the projected centre point is
+* `ξ ∈ [-2, 2]²`: in the lattice square `Q` containing `ξ` the projected center point is
   `λ m_Q` with `1 - 9δ ≤ λ ≤ 1`, so it lies in the middle half of `Q`; the four triangles from it
   cover `Q` (`square_fan`); in the projected coarse triangle the template faces cover
   (`cone_cover`, with the orientation estimate `cell_abstract`).
@@ -160,7 +160,7 @@ theorem tDelta (a b d : ℕ) (h : 0 < orient2 (templateRow a) (templateRow b) (t
   rw [Int.cast_one] at this
   exact this
 
-/-! ## Lattice points, centre points -/
+/-! ## Lattice points, center points -/
 
 theorem coord_range (i : ℤ) (hi : -NN ≤ i) (hi' : i ≤ NN) : -2 ≤ hh * i ∧ hh * i ≤ 2 := by
   have hp := hh_pos

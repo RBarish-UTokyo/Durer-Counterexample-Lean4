@@ -11,10 +11,10 @@ Parameters `h = 2⁻⁹⁰`, `N = 2⁹¹` (`N h = 2`),
 `δ = h³`, gain `γ = 2⁻⁷⁰⁰⁰⁰`.
 
 * lattice points `latPt i j = sig (h i) (h j)` on the unit sphere, `|i|, |j| ≤ N`;
-* for each lattice square `(i, j)`, `-N ≤ i, j < N`, the centre point
+* for each lattice square `(i, j)`, `-N ≤ i, j < N`, the center point
   `cenPt i j = (1 - δ) · sig (h (i + ½)) (h (j + ½))`, slightly inside the sphere;
 * four cells per square: cell `(i, j, k)` is the template placed affinely on the triangle
-  (centre, corner `k`, corner `k+1`) with heights `γ` times the (unnormalized) outward normal;
+  (center, corner `k`, corner `k+1`) with heights `γ` times the (unnormalized) outward normal;
 * four apexes `sig (±3) 0`, `sig 0 (±3)` and the south pole.
 
 Faces: all template faces of all cells, the apex fans over the four sides of the square, and the
@@ -32,7 +32,7 @@ open Set
 /-- Half the number of lattice steps per side (`NN · hh = 2`). -/
 @[expose, irreducible] def NN : ℤ := 2 ^ 91
 
-/-- Relative pull of the centre points towards the origin. -/
+/-- Relative pull of the center points toward the origin. -/
 @[expose, irreducible] noncomputable def dd : ℝ := hh ^ 3
 
 /-- Height gain of the templates. -/
@@ -41,7 +41,7 @@ open Set
 /-- Lattice point. -/
 @[expose] noncomputable def latPt (i j : ℤ) : E3 := sig (hh * i) (hh * j)
 
-/-- Centre point of the lattice square with lower left corner `(i, j)`. -/
+/-- Center point of the lattice square with lower left corner `(i, j)`. -/
 @[expose] noncomputable def cenPt (i j : ℤ) : E3 :=
   (1 - dd) • sig (hh * (i + 1 / 2)) (hh * (j + 1 / 2))
 
@@ -65,11 +65,11 @@ open Set
 /-- A cell index: lattice square and triangle number. -/
 abbrev CellIdx : Type := (ℤ × ℤ) × ℕ
 
-/-- First leg of the coarse triangle of a cell (centre → corner `k`). -/
+/-- First leg of the coarse triangle of a cell (center → corner `k`). -/
 @[expose] noncomputable def cellA1 (x : CellIdx) : E3 :=
   latPt (sqCorner x.1.1 x.1.2 x.2).1 (sqCorner x.1.1 x.1.2 x.2).2 - cenPt x.1.1 x.1.2
 
-/-- Second leg of the coarse triangle of a cell (centre → corner `k + 1`). -/
+/-- Second leg of the coarse triangle of a cell (center → corner `k + 1`). -/
 @[expose] noncomputable def cellA2 (x : CellIdx) : E3 :=
   latPt (sqCorner x.1.1 x.1.2 (x.2 + 1)).1 (sqCorner x.1.1 x.1.2 (x.2 + 1)).2 - cenPt x.1.1 x.1.2
 

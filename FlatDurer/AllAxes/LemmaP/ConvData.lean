@@ -7,7 +7,7 @@ public section
 /-!
 # Lemma P: convexity of the gradient fans (kernel-checked data)
 
-For every interior vertex `z`, with `F₀ z = leftFace z (first neighbour)`, every fan triangle
+For every interior vertex `z`, with `F₀ z = leftFace z (first neighbor)`, every fan triangle
 `det(g_R − g_{F₀}, g_L − g_{F₀})` is nonnegative.  Checked in blocks.
 -/
 

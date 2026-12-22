@@ -7,8 +7,8 @@ public section
 /-!
 # `ax_isFace_cells`, part 5: the coarse margin lemma for a cell
 
-`cell_margin`: for the cell `((i, j), k)` with normal `n = cellA1 × cellA2` and centre point
-`c = cenPt i j`: `⟪n, c⟫ ≥ h²/1500`, every centre point, lattice point, the south pole and the four
+`cell_margin`: for the cell `((i, j), k)` with normal `n = cellA1 × cellA2` and center point
+`c = cenPt i j`: `⟪n, c⟫ ≥ h²/1500`, every center point, lattice point, the south pole and the four
 apexes `w` satisfy `⟪n, w - c⟫ ≤ 0`, with `⟪n, w - c⟫ ≤ -axM0` unless `w` is a corner of the cell.
 -/
 
@@ -202,7 +202,7 @@ theorem cell_margin (i j : ℤ) (k : ℕ) (hi : -NN ≤ i) (hi' : i < NN) (hj : 
   have hh2 : 0 < hh := hh_pos
   have d3 : hh ^ 3 ≤ 1 / 1024 := (num_d hh hh_pos hh_le).2.2
   refine ⟨hK, ?_, ?_, ?_, ?_⟩
-  · -- centre points
+  · -- center points
     intro i' j' hi1 hi2 hj1 hj2
     by_cases hij : (i', j') = (i, j)
     · rw [Prod.mk.injEq] at hij

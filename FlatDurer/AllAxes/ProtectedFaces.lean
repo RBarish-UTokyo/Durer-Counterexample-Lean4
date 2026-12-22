@@ -7,7 +7,7 @@ public section
 /-!
 # AllAxes: faces through coarse edges (for `ax_protected`)
 
-`PrivFacts` collects the point-indexing facts expected from `PointInj.lean`: a private template
+`PrivFacts` collects the point-indexing facts supplied by `PointInj.lean`: a private template
 point (row `≥ 3`) of a cell is different from every other point of the polyhedron.  From them:
 a face of the polyhedron containing two coarse points of a cell is a face of a cell having both as
 corners, and its template triple is the unique one containing the two corner rows.
@@ -16,7 +16,7 @@ corners, and its template triple is the unique one containing the two corner row
 namespace FlatDurer
 namespace AllAxes
 
-/-- Point-indexing facts (to be supplied by `PointInj.lean`). -/
+/-- Point-indexing facts (supplied by `PointInj.lean`). -/
 structure PrivFacts : Prop where
   inj : ∀ x ∈ cellIdx, ∀ y ∈ cellIdx, ∀ t t', 3 ≤ t → t < 71 → t' < 71 →
     cellPoint x t = cellPoint y t' → x = y ∧ t = t'

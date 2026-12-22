@@ -8,7 +8,7 @@ public section
 # AllAxes: the circles of the apex faces
 
 Side `d` (0 = E, 1 = N, 2 = W, 3 = S) is rotated to side E by `rotR d`.  In local coordinates the
-face with local parameter `jl` lies on the circle with centre `(2 + κ, ȳ)`, `ȳ = hh (jl + ½)`,
+face with local parameter `jl` lies on the circle with center `(2 + κ, ȳ)`, `ȳ = hh (jl + ½)`,
 `κ = (1 + ȳ² - hh²/4)/2`, squared radius `κ² + hh²/4`, through `(3, 0)` and `(2, ȳ ± hh/2)`.
 -/
 
@@ -168,7 +168,7 @@ theorem lpw_lat (d : Fin 4) {j : ℤ} (h0 : -NN ≤ j) (h1 : j < NN) {a b : ℤ}
       nlinarith [sq_nonneg (hh * b - ybar d j), sq_nonneg (2 - hh * a)]
     exact ⟨this.le, fun hz => absurd hz this.ne'⟩
 
-/-- Local centres: positive power. -/
+/-- Local centers: positive power. -/
 theorem lpw_cen (d : Fin 4) {j : ℤ} (h0 : -NN ≤ j) (h1 : j < NN) {a b : ℤ} (ha1 : a < NN) :
     0 < lpw d j (hh * (a + 1 / 2), hh * (b + 1 / 2)) := by
   obtain ⟨-, hk, -⟩ := param_bounds d h0 h1

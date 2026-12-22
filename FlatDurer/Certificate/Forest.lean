@@ -7,7 +7,7 @@ public section
 /-!
 # Ancestors in a rim forest
 
-`Anc par x z`: `x` is reached from `z` by finitely many steps towards the rim.  For a rim forest
+`Anc par x z`: `x` is reached from `z` by finitely many steps toward the rim.  For a rim forest
 (`IsRimForest`) every chain from a template row reaches the rim within 68 steps, so the truncated
 Boolean test `ancB` of the blueprint agrees with `Anc`; parents are never descendants; and two
 children of the same vertex have no common descendant.

@@ -22,7 +22,7 @@ open Complex
 @[expose] def hasDEdge (f : ℕ × ℕ × ℕ) (u v : ℕ) : Bool :=
   (f.1 == u && f.2.1 == v) || (f.2.1 == u && f.2.2 == v) || (f.2.2 == u && f.1 == v)
 
-/-- Neighbours of a vertex. -/
+/-- Neighbors of a vertex. -/
 @[expose] def nbrs (z : ℕ) : List ℕ := (List.range 71).filter (fun w => tEdgeB z w)
 
 /-- Faces at a vertex. -/

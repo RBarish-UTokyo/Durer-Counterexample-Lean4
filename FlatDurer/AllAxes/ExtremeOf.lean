@@ -7,7 +7,7 @@ public section
 /-!
 # AllAxes: every point of `axSolid` is extreme (`ax_extreme`), given the cell faces
 
-Sphere points and centre points are handled here unconditionally.  The interior template rows of
+Sphere points and center points are handled here unconditionally.  The interior template rows of
 the cells are unique maximizers of the sum of three cell-face functionals whose faces meet only in
 that row; this needs the cell faces (`ax_isFace_cells`) and the injectivity of the placement
 (`ax_cell_inj`), which are taken as hypotheses of `ax_extreme_of`.
@@ -38,13 +38,13 @@ theorem sq_lt_off_of_cpow {a b : ℤ} {x y : ℝ} (h : 0 < cpow (qm1 a) (qm1 b) 
   rw [sq_val]
   exact div_neg_of_neg_of_pos (by linarith) (one_add_sq_pos _ _)
 
-theorem centre_extreme {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b) (hb1 : b < NN) :
+theorem center_extreme {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b) (hb1 : b < NN) :
     cenPt a b ∈ (convexHull ℝ (axSolid : Set E3)).extremePoints ℝ := by
   have hx0 : (((a, b), 0) : CellIdx) ∈ cellIdx := mem_cellIdx.2 ⟨⟨ha0, ha1⟩, ⟨hb0, hb1⟩, by norm_num⟩
   have hmem : cenPt a b ∈ axSolid := by
     have := cellPoint_mem hx0 (t := 0) (by norm_num)
     rwa [(cellPoint_012 _).1] at this
-  have hA := sq_centre_val ha0 ha1 hb0 hb1
+  have hA := sq_center_val ha0 ha1 hb0 hb1
   have hK := norm_sqNrm ha0 ha1 hb0 hb1
   obtain ⟨o0, -⟩ := sqOff_bounds ha0 ha1 hb0 hb1
   have hp := hh_pos
@@ -285,7 +285,7 @@ theorem ax_extreme_of
     · subst t0
       obtain ⟨⟨hi0, hi1⟩, ⟨hj0, hj1⟩, -⟩ := mem_cellIdx.1 hx
       rw [(cellPoint_012 x).1]
-      exact centre_extreme hi0 hi1 hj0 hj1
+      exact center_extreme hi0 hi1 hj0 hj1
     · exact row_extreme hcells hinj hx (by omega) ht
 
 end AllAxes

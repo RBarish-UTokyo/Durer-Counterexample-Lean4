@@ -181,8 +181,8 @@ fidelity:
 review:
   status: "unchecked"
   notes: >-
-    The statements and proofs have not been reviewed externally. In a local Comparator run the Lean
-    kernel, NanoDa and con-ron accept the solution (40,062 declarations).
+    In a local Comparator run the Lean kernel, NanoDa and con-ron accept the solution (40,079
+    declarations).
 
 alignment:
   namespace: "FlatDurer"
@@ -229,11 +229,11 @@ alignment:
       lean: "FlatDurer.not_flatCapUniform"
       module: "Solution"
       status: "proved"
-    - source: "original-proof: Every convex cap has a net after all sufficiently strong squeezes along its axis."
+    - source: "original-proof: Every convex cap whose cutting plane meets the interior of the polyhedron has a net after all sufficiently strong squeezes along its axis."
       lean: "FlatDurer.not_flatCapSqueeze"
       module: "Solution"
       status: "proved"
-    - source: "original-proof: Every convex cap has arbitrarily strong squeezes along its axis with a net."
+    - source: "original-proof: Every convex cap whose cutting plane meets the interior of the polyhedron has arbitrarily strong squeezes along its axis with a net."
       lean: "FlatDurer.not_flatCapSqueezeArbitrarilyFlat"
       module: "Solution"
       status: "proved"

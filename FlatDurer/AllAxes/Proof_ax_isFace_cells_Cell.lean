@@ -8,7 +8,7 @@ public section
 # `ax_isFace_cells`, part 4: coarse margins of a cell
 
 For a cell `x = ((i, j), k)` with coarse triangle `c, p, p'` and normal `n = (p - c) × (p' - c)`:
-`⟪n, c⟫ ≥ h²/1500`, every coarse vertex `w` (lattice points, centre points, south pole, apexes)
+`⟪n, c⟫ ≥ h²/1500`, every coarse vertex `w` (lattice points, center points, south pole, apexes)
 has `⟪n, w - c⟫ ≤ 0`, and `⟪n, w - c⟫ ≤ -m₀`, `m₀ = h⁵/1500`, unless `w` is a corner of the cell.
 -/
 

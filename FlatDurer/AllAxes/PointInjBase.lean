@@ -269,9 +269,9 @@ theorem latPt_off (i j : ℤ) (k : ℕ) :
 @[expose] noncomputable def sB (j : ℤ) : E3 → ℝ := lf 0 1 (hh * j)
 /-- `ξ₂ < h (j + 1)`. -/
 @[expose] noncomputable def sT (j : ℤ) : E3 → ℝ := lf 0 (-1) (-(hh * j + hh))
-/-- The diagonal of the square `(i, j)` through corners 1 and 3 (positive towards corner 0). -/
+/-- The diagonal of the square `(i, j)` through corners 1 and 3 (positive toward corner 0). -/
 @[expose] noncomputable def psi0 (i j : ℤ) : E3 → ℝ := lf (-1) (-1) (-(hh * i + hh * j + hh))
-/-- The diagonal of the square `(i, j)` through corners 0 and 2 (positive towards corner 1). -/
+/-- The diagonal of the square `(i, j)` through corners 0 and 2 (positive toward corner 1). -/
 @[expose] noncomputable def psi1 (i j : ℤ) : E3 → ℝ := lf 1 (-1) (hh * i - hh * j)
 
 theorem comb_pos {l0 α β fC fP fP' E e : ℝ} (h0 : 1 / 5 ≤ l0) (h1 : 1 / 5 ≤ α) (h2 : 1 / 5 ≤ β)

@@ -99,7 +99,7 @@ theorem angle_ge_of {u v : E3} (hD : (1 / 2 : ℝ) ^ 336 ≤ |u 0 * v 1 - u 1 * 
 @[expose] noncomputable def det3 (a b c : E3) : ℝ :=
   (b 0 - a 0) * (c 1 - a 1) - (b 1 - a 1) * (c 0 - a 0)
 
-/-- Relabelling the corners changes the planar determinant at most by its sign. -/
+/-- Relabeling the corners changes the planar determinant at most by its sign. -/
 theorem abs_det3_perm {a b c p q r : E3} (hp : p = a ∨ p = b ∨ p = c) (hq : q = a ∨ q = b ∨ q = c)
     (hr : r = a ∨ r = b ∨ r = c) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     |det3 p q r| = |det3 a b c| := by

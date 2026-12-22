@@ -45,7 +45,9 @@ arbitrarily strong squeezes. For caps, no flatness threshold guarantees a net: n
 threshold (an angle bound on the face normals) for all caps, nor squeezing a given cap along its
 axis, sufficiently or arbitrarily strongly, nor a threshold that may depend on the numbers of
 vertices and faces of the cap and on a given positive lower bound on all of its face angles.
-The three statements that are refuted here are stated as definitions in `Challenge.lean`. The
+The three statements that are refuted here are stated as definitions in `Challenge.lean`. In the
+squeeze forms, the cutting plane is required to meet the interior of the polyhedron, so that the cap
+is a proper part of its boundary. The
 cap behind the second one is exhibited by `squeezedOpenCap`: a cap with 71 of the 276 vertices
 and 137 faces whose squeezes along its axis by every `0 < s ≤ 2⁻³²⁷⁶⁸` are convex caps without
 a net.
@@ -54,7 +56,7 @@ a net.
 count above. `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for each of them;
 there is no `sorry`, `native_decide`, `implemented_by` or custom axiom outside the statement file
 `Challenge.lean`. In a local run of Comparator, the Lean kernel and the independent kernels NanoDa
-and con-ron accept the solution (40,062 declarations; see [Checking](#checking)).
+and con-ron accept the solution (40,079 declarations; see [Checking](#checking)).
 
 **This is a computer-assisted proof.** Its central step is a finite statement about one 71-vertex
 surface (the *template*): every way of cutting it along a forest of edges forces an overlap. That
@@ -82,7 +84,7 @@ vertex set `S`; `squeezed S u s` is the image of `S` under the squeeze along `u`
 | `not_strongFlatDurerArbitrarilyFlat` | Some polyhedron has an axis along which no squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸` has a net. | proved |
 | `not_weakFlatDurerArbitrarilyFlat` | Some polyhedron has no net after any squeeze by `0 < s ≤ 1` along any axis. | proved |
 | `not_flatCapUniform` | No single flatness threshold makes convex caps unfold. | proved |
-| `not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat` | Flattening a convex cap along its axis need not produce a net, even at arbitrarily strong squeezes. The cap is exhibited by `squeezedOpenCap`. | proved |
+| `not_flatCapSqueeze`, `not_flatCapSqueezeArbitrarilyFlat` | Flattening a convex cap along its axis need not produce a net, even at arbitrarily strong squeezes. The cutting plane of the cap meets the interior of the polyhedron. The cap is exhibited by `squeezedOpenCap`. | proved |
 | `not_flatCapShape` | No threshold depending on the numbers of vertices and faces and on a given positive lower bound on the face angles makes caps unfold. | proved |
 | `exists_polytope_with_net` | Sanity: some polyhedron with triangular faces does have a net. | proved |
 | `squeezingDestroysNets` | The 276-vertex polyhedron of `fixedAxisClosed` has a strict net, while its vertical squeezes by `0 < s ≤ 2⁻³²⁷⁶⁸` have no net at all. | proved |
@@ -106,7 +108,7 @@ hinges between faces that all have that corner): a common hinge edge, one common
 The **solid** is the tetrahedron `A = (0,0,0)`, `B = (1,0,0)`, `D = (0,1,0)`, `C = (1,1,1)` with a
 shallow relief on each of its four faces. Seen along the vertical axis, every face of the tetrahedron
 is a right isosceles triangle, half of the unit square. Each face carries one copy of the same relief,
-the **template**, raised outwards by `2⁻¹⁶` times the template's height. The result is a convex
+the **template**, raised outward by `2⁻¹⁶` times the template's height. The result is a convex
 polyhedron with `4 + 4·68 = 276` vertices and `548` triangular faces.
 
 The **counterexamples** are the vertical squeezes of the solid, `(x, y, z) ↦ (x, y, s·z)`, for every
@@ -184,7 +186,7 @@ vertical squeeze by `0 < s ≤ 2⁻³²⁷⁶⁸`.
 
 `oneSolidAllAxes` uses a much larger polyhedron, also explicit and rational. Its coarse skeleton is
 the inverse stereographic image on the unit sphere of the lattice points `2⁻⁹⁰·ℤ²` in `[−2, 2]²`.
-Each lattice square gets a centre point slightly inside the sphere, which splits it into four
+Each lattice square gets a center point slightly inside the sphere, which splits it into four
 nearly right isosceles triangles, the **cells**. Each cell carries an exact affine copy of the
 template with height factor `2⁻⁷⁰⁰⁰⁰`. Four apexes, the south pole and their fans close the
 surface. The polyhedron has `274·2¹⁸⁴ + 2⁹³ + 6` vertices and `548·2¹⁸⁴ + 2⁹⁴ + 8` faces, so it is
@@ -204,7 +206,7 @@ for three reasons.
    certificate (each inequality holds with relative slack `2⁻⁷⁴`) and of the overlap analysis show
    that such a cell overlaps whenever it is unfolded in one piece. The proof establishes this for
    every squeeze `0 < s ≤ 1` along every axis that leaves the sphere within two lattice steps, in
-   each stereographic coordinate, of the centre of the cell's lattice square (`prot_cell_good`,
+   each stereographic coordinate, of the center of the cell's lattice square (`prot_cell_good`,
    `cell_overlap_of_forest_linear`).
 2. **So every axis is covered.** These sets of axes are four lattice steps wide, and the cells are
    one step apart. An axis and its opposite give the same squeezes, so every axis can be taken to
@@ -212,7 +214,7 @@ for three reasons.
    of at least 16 lattice squares, 64 cells, work for it.
 3. **One of its cells is unfolded in one piece.** An unfolding may cut cells into pieces. The proof
    takes ten of the cells that work for the axis: the four cells of the lattice square through
-   which the axis leaves the sphere, and the six cells of the three neighbouring squares that touch
+   which the axis leaves the sphere, and the six cells of the three neighboring squares that touch
    one corner of it. Together these ten cells have only 19 edges. If all ten were cut into pieces,
    the unfolding would consist of at least 21 pieces and would need at least 20 hinges on those 19
    edges to stay connected (`exists_clean_cell_proof`). So one of the ten cells is unfolded in one
@@ -235,7 +237,7 @@ shows a model that can be turned and zoomed; the viewer's *Wireframe* mode shows
 Like the figures, the first three models are not to scale. They have exactly the vertices, edges
 and faces of the real polyhedra, in convex position, with the relief and the spacing of the
 vertices enlarged. The true coordinates, listed below, cannot be shown in a floating-point model,
-because neighbouring vertices are as close as `2⁻¹¹⁵`.
+because neighboring vertices are as close as `2⁻¹¹⁵`.
 
 ## Coordinates
 
@@ -805,7 +807,7 @@ Fable 5.2 at the request of the author.
 
 | Path | Content | Lines |
 |---|---|---:|
-| `Challenge.lean` | The statements and definitions. Imports Mathlib only. | 349 |
+| `Challenge.lean` | The statements and definitions. Imports Mathlib only. | 352 |
 | `Solution.lean` | The same statements, proved. | 119 |
 | `FlatDurer/Defs.lean`, `Coordinates.lean`, `CoordinateChecks.lean`, `Blueprint.lean`, `RobustDefs.lean` | Definitions, coordinate tables, kernel-checked table facts, shared definitions | 1,300 |
 | `FlatDurer/Geometry/` | The squeezed solid is a triangulated polytope with exactly the listed 548 faces; the 71-vertex, 137-face cap and its face angles | 2,400 |
@@ -816,7 +818,7 @@ Fable 5.2 at the request of the author.
 | `FlatDurer/AllAxes/` | The polyhedron for every axis, its vertex and face counts and rational coordinates, and the robust analysis | 13,800 |
 | `FlatDurer/Nets/` | A strict net of the unsqueezed solid: layout data, its exact checks in the kernel, and the proof that the layout is a net and that it is strict | 5,000 |
 | `FlatDurer/Final.lean` | Assembly of the fixed-axis, cap and sanity theorems | 98 |
-| `FlatDurer/ConjectureDefs.lean`, `FlatDurer/Conjectures.lean` | The further forms of the conjectures, and all conjectures refuted | 230 |
+| `FlatDurer/ConjectureDefs.lean`, `FlatDurer/Conjectures.lean` | The further forms of the conjectures, and all conjectures refuted | 280 |
 | `comparator.json`, `formalization.yaml` | Comparator configuration and project metadata | |
 | `images/`, `models/` | The figures of this README (SVG) and the 3D models (ASCII STL) | |
 | `scripts/verify-comparator.sh` | Runs Comparator with the toolchain's independent kernels | |
@@ -836,8 +838,8 @@ The committed Lean files, including the certificate data, are the only inputs; n
 source-generation step is needed. Most of the build time is kernel evaluation of the certificate
 and of the table checks. `scripts/verify-comparator.sh` runs Comparator as Palomar does, with the
 toolchain's NanoDa and con-ron kernels; it needs `bwrap`. In a local run on the committed sources,
-the Lean kernel, NanoDa and con-ron accept the solution, con-ron reporting 40,062 accepted
+the Lean kernel, NanoDa and con-ron accept the solution, con-ron reporting 40,079 accepted
 declarations. With its default of one worker per hardware thread, con-ron needed about 5 GB of
 memory on a machine with two threads.
 
-Licence: Apache-2.0, see `LICENSE`.
+License: Apache-2.0, see `LICENSE`.

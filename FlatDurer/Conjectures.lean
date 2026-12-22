@@ -120,20 +120,65 @@ theorem squeezedOpenCap' :
     rw [squeezed_capAxis, mul_zero]
     exact geom_squeezed_isCap hs0
 
+/-- A plane strictly between an interior point and a point of the closure of a convex set meets
+the interior. -/
+theorem plane_meets_interior {K : Set E3} (hK : Convex ℝ K) {x y n : E3} {c : ℝ}
+    (hx : x ∈ interior K) (hy : y ∈ closure K) (h1 : inner ℝ n x < c) (h2 : c < inner ℝ n y) :
+    (interior K ∩ {z | inner ℝ n z = c}).Nonempty := by
+  have ha : 0 < c - inner ℝ n x := by linarith
+  have hb : 0 < inner ℝ n y - c := by linarith
+  have hab : 0 < (c - inner ℝ n x) + (inner ℝ n y - c) := by linarith
+  refine ⟨((inner ℝ n y - c) / ((c - inner ℝ n x) + (inner ℝ n y - c))) • x +
+      ((c - inner ℝ n x) / ((c - inner ℝ n x) + (inner ℝ n y - c))) • y, ?_, ?_⟩
+  · apply hK.openSegment_interior_closure_subset_interior hx hy
+    refine ⟨_, _, div_pos hb hab, div_pos ha hab, ?_, rfl⟩
+    rw [← add_div, add_comm, div_self hab.ne']
+  · show inner ℝ n _ = c
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+    field_simp
+    ring
+
+set_option exponentiation.threshold 512 in
+/-- The plane `z = 0` of the cap below `ABD` meets the interior of the solid. -/
+theorem solid_plane_meets_interior :
+    (interior (convexHull ℝ (solid : Set E3)) ∩ {x | inner ℝ capAxis x = 0}).Nonempty := by
+  have hx : sqp 1 (2 ^ 167, 2 ^ 167, 2 ^ 310) ∈ interior (convexHull ℝ (solid : Set E3)) := by
+    have h := mem_interior_of_strict (s := 1) one_pos (x := sqp 1 (2 ^ 167, 2 ^ 167, 2 ^ 310))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
+        intro F hF
+        rw [inner_NF_sqp one_ne_zero, cF]
+        have := List.all_eq_true.1 interior_check F hF
+        simp only [below, decide_eq_true_eq] at this
+        exact_mod_cast this)
+    rwa [Final.squeezed_one'] at h
+  have hy : solidPoint 1 3 ∈ closure (convexHull ℝ (solid : Set E3)) := by
+    have h := solidPoint_mem (s := 1) (i := 3) (by norm_num)
+    rw [Final.squeezed_one'] at h
+    exact subset_closure (subset_convexHull ℝ _ h)
+  have hz : (solidRow 3).2.2 < 0 := by decide +kernel
+  have hzR : ((solidRow 3).2.2 : ℝ) < 0 := by exact_mod_cast hz
+  apply plane_meets_interior (convex_convexHull ℝ _) hx hy
+  · rw [capAxis, inner_neg_left, inner_e₃, sqp_eq]
+    norm_num
+  · rw [capAxis, inner_neg_left, inner_e₃, solidPoint_eq_sqp, sqp_eq, one_mul, mk3_apply2]
+    have : ((solidRow 3).2.2 : ℝ) / 2 ^ 312 < 0 := div_neg_of_neg_of_pos hzR (by positivity)
+    linarith
+
 /-- Flattening a cap: refuted even in its weakest form, by the cap below `ABD`. -/
 theorem not_flatCapSqueezeArbitrarilyFlat' : ¬ FlatCapSqueezeArbitrarilyFlat := by
   intro h
   have hpos : (0 : ℝ) < (1 / 2 : ℝ) ^ 32768 := by positivity
   obtain ⟨s, hs0, hs, φ, hφ⟩ :=
-    h solid capAxis 0 solid_isTriangulatedPolytope geom_norm_capAxis solid_isCap _ hpos
+    h solid capAxis 0 solid_isTriangulatedPolytope geom_norm_capAxis solid_isCap
+      solid_plane_meets_interior _ hpos
   exact (capSqueeze_hasNoNet hs0 hs).2 φ hφ
 
 /-- Flattening a cap: every sufficiently strong squeeze need not have a net. -/
 theorem not_flatCapSqueeze' : ¬ FlatCapSqueeze := by
   intro h
   apply not_flatCapSqueezeArbitrarilyFlat'
-  intro S n c hP hn hcap s₀ hs₀
-  obtain ⟨s₁, hs₁, H⟩ := h S n c hP hn hcap
+  intro S n c hP hn hcap hcut s₀ hs₀
+  obtain ⟨s₁, hs₁, H⟩ := h S n c hP hn hcap hcut
   exact ⟨min s₀ s₁, lt_min hs₀ hs₁, min_le_left _ _, H _ (lt_min hs₀ hs₁) (min_le_right _ _)⟩
 
 /-- Threshold depending on the numbers of vertices and faces and on a lower bound on the face

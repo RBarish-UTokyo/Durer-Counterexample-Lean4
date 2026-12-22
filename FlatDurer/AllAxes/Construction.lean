@@ -22,10 +22,10 @@ Parameters `h = 2⁻⁹⁰`, `N = 2⁹¹` (`N h = 2`),
 `δ = h³`, gain `γ = 2⁻⁷⁰⁰⁰⁰`.
 
 * lattice points `latPt i j = sig (h i) (h j)` on the unit sphere, `|i|, |j| ≤ N`;
-* for each lattice square `(i, j)`, `-N ≤ i, j < N`, the centre point
+* for each lattice square `(i, j)`, `-N ≤ i, j < N`, the center point
   `cenPt i j = (1 - δ) · sig (h (i + ½)) (h (j + ½))`, slightly inside the sphere;
 * four cells per square: cell `(i, j, k)` is the template placed affinely on the triangle
-  (centre, corner `k`, corner `k+1`) with heights `γ` times the (unnormalized) outward normal;
+  (center, corner `k`, corner `k+1`) with heights `γ` times the (unnormalized) outward normal;
 * four apexes `sig (±3) 0`, `sig 0 (±3)` and the south pole.
 
 Faces: all template faces of all cells, the apex fans over the four sides of the square, and the
@@ -64,13 +64,13 @@ theorem ax_cell_z : ∀ x ∈ cellIdx, ∀ t, t < 71 → -1 < cellPoint x t 2 :=
   apply ax_cell_z_proof <;> assumption
 
 /-- §4.5: covering of the octagon by the projected cell and apex faces (stacked template triangulations
-of the projected coarse triangles, fans at the projected centre points, apex fans). -/
+of the projected coarse triangles, fans at the projected center points, apex fans). -/
 theorem ax_cover : ∀ w : E3, w 2 = 0 → (∀ i : Fin 8, inner ℝ (polarNrm i) w ≤ 6) →
     ∃ F ∈ cellFacesAll ∪ apexFaces, ∃ μ : E3 → ℝ, (∀ p ∈ F, 0 ≤ μ p) ∧ ∑ p ∈ F, μ p = 1 ∧
       ∑ p ∈ F, μ p • proj p = w := by
   apply ax_cover_proof <;> assumption
 
-/-- §4.6: every point is extreme (unit sphere points by strict convexity of the ball, centre and
+/-- §4.6: every point is extreme (unit sphere points by strict convexity of the ball, center and
 template points as unique maximizers of sums of three face functionals). -/
 theorem ax_extreme : ∀ p ∈ axSolid, p ∈ (convexHull ℝ (axSolid : Set E3)).extremePoints ℝ := by
   apply ax_extreme_proof <;> assumption
@@ -87,7 +87,7 @@ theorem ax_cell_inj (x : CellIdx) (hx : x ∈ cellIdx) :
 
 open Classical in
 /-- §6: the protected region of an axis: ten cells (the star of a lattice vertex and of an adjacent
-centre point), fewer than twenty coarse edges, each in at most two faces, every squeezed cell a good
+center point), fewer than twenty coarse edges, each in at most two faces, every squeezed cell a good
 cell map. -/
 theorem ax_protected {u : E3} (hu : ‖u‖ = 1) :
     ∃ X : Fin 10 → CellIdx, (∀ k, X k ∈ cellIdx) ∧

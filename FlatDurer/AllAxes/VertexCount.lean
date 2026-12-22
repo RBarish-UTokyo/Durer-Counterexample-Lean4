@@ -8,7 +8,7 @@ public section
 # AllAxes: the number of vertices of the explicit polyhedron
 
 The vertex set `axSolid` is the disjoint union of the five special points (south pole and four
-apexes), the `(2N + 1)²` lattice points, the `(2N)²` centre points and the `68` interior rows of each
+apexes), the `(2N + 1)²` lattice points, the `(2N)²` center points and the `68` interior rows of each
 of the `4 (2N)²` cells, `N = 2⁹¹`.  Hence `axSolid.card = 274 · 2¹⁸⁴ + 2⁹³ + 6`.
 -/
 
@@ -26,7 +26,7 @@ noncomputable def specialSet : Finset E3 := {southPole, apexE, apexN, apexW, ape
 noncomputable def latSet : Finset E3 :=
   (Finset.Icc (-NN) NN ×ˢ Finset.Icc (-NN) NN).image fun q => latPt q.1 q.2
 
-/-- The centre points of the lattice squares. -/
+/-- The center points of the lattice squares. -/
 noncomputable def cenSet : Finset E3 := squareIdx.image fun q => cenPt q.1 q.2
 
 /-- The interior rows of all cells. -/

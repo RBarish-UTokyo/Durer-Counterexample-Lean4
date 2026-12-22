@@ -8,15 +8,15 @@ public section
 # AllAxes: injectivity of the point indexing of `axSolid`
 
 The points of `axSolid` are indexed by: the south pole, the four apexes, the lattice points
-`latPt i j` (`|i|, |j| ≤ NN`), the centre points `cenPt i j` (`(i, j) ∈ squareIdx`) and the interior
-rows `cellPoint x t` (`x ∈ cellIdx`, `3 ≤ t < 71`); the corner rows of a cell are its centre and two
+`latPt i j` (`|i|, |j| ≤ NN`), the center points `cenPt i j` (`(i, j) ∈ squareIdx`) and the interior
+rows `cellPoint x t` (`x ∈ cellIdx`, `3 ≤ t < 71`); the corner rows of a cell are its center and two
 lattice points (`cellPoint_zero`, `cellPoint_one`, `cellPoint_two`).  Distinct indices give distinct
 points:
 
 * `latPt_inj`, `cenPt_inj` (for all integer indices), `cenPt_ne_latPt`;
 * `special_ne_latPt` (indices in range), `special_ne_cenPt`, the special points are distinct
   (`specials_ne`);
-* an interior row is not a lattice point (`int_ne_latPt`, any indices), not a centre point
+* an interior row is not a lattice point (`int_ne_latPt`, any indices), not a center point
   (`int_ne_cenPt`, indices in `squareIdx`), not special (`int_ne_special`);
 * an interior row determines its cell and row: `int_eq` (against any row of any cell);
 * within one cell all 71 rows are distinct (`cellPoint_injOn`);
@@ -602,7 +602,7 @@ theorem int_eq {x y : CellIdx} (hx : x ∈ cellIdx) (hy : y ∈ cellIdx) {t t' :
     subst this
     exact ⟨rfl, cellPoint_injOn hx h71 h71' h⟩
 
-/-- A cell point is a centre point exactly for row `0` of a cell of that square. -/
+/-- A cell point is a center point exactly for row `0` of a cell of that square. -/
 theorem cellPoint_eq_cenPt_iff {x : CellIdx} (hx : x ∈ cellIdx) {t : ℕ} (ht : t < 71)
     {q : ℤ × ℤ} (hq : q ∈ squareIdx) : cellPoint x t = cenPt q.1 q.2 ↔ t = 0 ∧ x.1 = q := by
   constructor

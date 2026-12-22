@@ -10,8 +10,8 @@ public section
 * inside a cell: the template faces are connected through shared template edges (a spanning tree
   checked by `decide +kernel`: every face after the first shares an edge with an earlier one), and
   distinct rows of a cell are distinct points (`PtInj.cellPoint_injOn`);
-* consecutive cells of a square share the edge `centre – corner` (template faces `(0,3,2)` and
-  `(0,1,8)`), cells of neighbouring squares share a lattice edge (template face `(1,2,12)` twice);
+* consecutive cells of a square share the edge `center – corner` (template faces `(0,3,2)` and
+  `(0,1,8)`), cells of neighboring squares share a lattice edge (template face `(1,2,12)` twice);
 * the square grid is connected (induction on the indices);
 * every apex face shares its lattice edge with a boundary cell, every polar face shares an edge
   with an apex face.
@@ -184,7 +184,7 @@ theorem square_conn {q : ℤ × ℤ} (hq : q ∈ squareIdx) {k : ℕ} (hk : k < 
     have h2 := cell_conn (cell_mem hq (show k < 4 by omega)) (tf_mem (show 1 < 137 by norm_num))
     exact Relation.ReflTransGen.tail (conn_trans h1 h2) (step_k hq (by omega))
 
-/-! ## Neighbouring squares -/
+/-! ## Neighboring squares -/
 
 theorem latPt_ne_succ2 (a b : ℤ) : latPt a b ≠ latPt a (b + 1) := by
   intro h; have := (latPt_inj h).2; omega

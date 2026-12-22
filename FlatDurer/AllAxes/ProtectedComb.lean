@@ -7,8 +7,8 @@ public section
 /-!
 # AllAxes: coarse points of the polyhedron (for `ax_protected`)
 
-The three template corners of cell `((a,b),k)` are the centre point `cenPt a b` and the lattice
-points at corners `k`, `k+1` of the square.  Lattice points and centre points are pairwise
+The three template corners of cell `((a,b),k)` are the center point `cenPt a b` and the lattice
+points at corners `k`, `k+1` of the square.  Lattice points and center points are pairwise
 distinct, and different from the south pole.
 -/
 

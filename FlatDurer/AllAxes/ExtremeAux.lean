@@ -5,11 +5,11 @@ public import FlatDurer.AllAxes.Proof_ax_isFace_apex
 public section
 
 /-!
-# AllAxes: extreme points on the unit sphere and centre points
+# AllAxes: extreme points on the unit sphere and center points
 
 * every point of `axSolid` on the unit sphere (south pole, apexes, lattice points) is the unique
   maximizer of `⟪w, ·⟫`;
-* every centre point is the unique maximizer of the plane functional of its own square circle.
+* every center point is the unique maximizer of the plane functional of its own square circle.
 -/
 
 namespace FlatDurer
@@ -95,7 +95,7 @@ theorem sphere_extreme {w : E3} (hwS : w ∈ axSolid) (hw : ‖w‖ = 1) :
   · exact sphere_lt hw h hne
   · exact cell_lt_sphere hw x ht t1 t2
 
-/-! ## Centre points -/
+/-! ## Center points -/
 
 @[expose] noncomputable def qm1 (a : ℤ) : ℝ := hh * ((a : ℝ) + 1 / 2)
 
@@ -172,8 +172,8 @@ theorem norm_sqNrm {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b
     nlinarith
   nlinarith [norm_nonneg (sqNrm a b)]
 
-/-- The centre point is beyond its own square plane by at least `hh² / 40`. -/
-theorem sq_centre_val {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b) (hb1 : b < NN) :
+/-- The center point is beyond its own square plane by at least `hh² / 40`. -/
+theorem sq_center_val {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b) (hb1 : b < NN) :
     hh ^ 2 / 40 ≤ inner ℝ (sqNrm a b) (cenPt a b) - sqOff a b := by
   obtain ⟨p0, p1⟩ := qm1_bound ha0 ha1
   obtain ⟨q0, q1⟩ := qm1_bound hb0 hb1

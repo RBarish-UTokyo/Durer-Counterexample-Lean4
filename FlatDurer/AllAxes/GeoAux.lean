@@ -9,7 +9,7 @@ public section
 
 * template row bounds (kernel check);
 * `cell_affine`: an affine functional at a cell point is the barycentric combination of its values
-  at the centre and the two lattice corners, plus the small height term;
+  at the center and the two lattice corners, plus the small height term;
 * `cell_le`: the resulting explicit upper bound;
 * decoding of `axSolid` and `cellIdx` membership (never `simp`ing the huge ranges).
 -/
@@ -229,7 +229,7 @@ theorem latPt_mem_of_corner {x : CellIdx} (hx : x ∈ cellIdx) : cP1 x ∈ axSol
 theorem cenPt_eq (i j : ℤ) :
     cenPt i j = (1 - dd) • sig (hh * (i + 1 / 2)) (hh * (j + 1 / 2)) := rfl
 
-/-- Value of an affine functional at a centre point. -/
+/-- Value of an affine functional at a center point. -/
 theorem inner_cenPt (n : E3) (b : ℝ) (i j : ℤ) :
     inner ℝ n (cenPt i j) - b =
       (1 - dd) * (inner ℝ n (sig (hh * (i + 1 / 2)) (hh * (j + 1 / 2))) - b) - dd * b := by

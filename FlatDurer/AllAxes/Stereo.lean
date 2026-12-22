@@ -11,7 +11,7 @@ public section
 `sig x y = (2x, 2y, 1 - x² - y²) / (1 + x² + y²)`, a point of the unit sphere; `proj` (central
 projection from `s` to `z = 0`) inverts it.  Planes and circles correspond:
 
-* for a circle with centre `(m₁, m₂)` and squared radius `ρ`, the plane `⟪circNrm, x⟫ = circOff`
+* for a circle with center `(m₁, m₂)` and squared radius `ρ`, the plane `⟪circNrm, x⟫ = circOff`
   satisfies `⟪circNrm, sig x y⟫ - circOff = -pow(x, y) / (1 + x² + y²)` where
   `pow = (x-m₁)² + (y-m₂)² - ρ`; at the south pole the value is `-1`;
 * for a line `a₁ x + a₂ y = c`, the plane through `s` gives `2 (a₁ x + a₂ y - c) / (1 + x² + y²)`.
@@ -59,7 +59,7 @@ theorem norm_sig (x y : ℝ) : ‖sig x y‖ = 1 := by
   have := norm_nonneg (sig x y)
   nlinarith [sq_nonneg (‖sig x y‖ - 1)]
 
-/-- Normal of the plane of a circle (centre `(m₁, m₂)`, squared radius `ρ`). -/
+/-- Normal of the plane of a circle (center `(m₁, m₂)`, squared radius `ρ`). -/
 @[expose] noncomputable def circNrm (m₁ m₂ ρ : ℝ) : E3 := !₂[m₁, m₂, (1 + ρ - m₁ ^ 2 - m₂ ^ 2) / 2]
 
 /-- Offset of the plane of a circle. -/

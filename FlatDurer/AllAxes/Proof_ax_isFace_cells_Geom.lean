@@ -7,7 +7,7 @@ public section
 /-!
 # `ax_isFace_cells`, part 3: the coarse plane of one cell (generic, real parameters)
 
-A cell has centre `m`, corners `v = m + r`, `v' = m + J r` (and opposite corner `v'' = m - r`),
+A cell has center `m`, corners `v = m + r`, `v' = m + J r` (and opposite corner `v'' = m - r`),
 `r = (s₁ h/2, s₂ h/2)`, `s₁, s₂ = ±1`.  Its coarse triangle is `c = (1-δ) σ(m)`, `p = σ(v)`,
 `p' = σ(v')`.  The affine function `α = α_D + θ α_Q` (`D` = circle with diameter `v v'`,
 `Q` = circle with diameter `v v''`, `θ = δ b_D / α_Q(c)`) vanishes at `c, p, p'`, and
@@ -189,7 +189,7 @@ theorem cellGeom (h m1 m2 s1 s2 x1 y1 x2 y2 x3 y3 : ℝ) (h0 : 0 < h) (h1 : h �
   obtain ⟨M, hM⟩ : ∃ M, M = 1 + m1 ^ 2 + m2 ^ 2 := ⟨_, rfl⟩
   have M0 : 1 ≤ M := by rw [hM]; linarith [sq_nonneg m1, sq_nonneg m2]
   have M1 : M ≤ 9 := by rw [hM]; linarith
-  -- values at the centre point
+  -- values at the center point
   have aDm : inner ℝ (dN x1 y1 x2 y2) (sig m1 m2) - BD = 0 := by
     rw [hBD, d_sig, hx1, hx2, hy1, hy2]
     have : (m1 - (m1 + s1 * h / 2)) * (m1 - (m1 - s2 * h / 2)) +

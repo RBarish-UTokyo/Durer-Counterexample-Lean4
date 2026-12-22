@@ -63,7 +63,7 @@ theorem tmemB_iff (u : ℕ) (f : ℕ × ℕ × ℕ) : tmemB u f = true ↔ tmem 
 /-- `u v` is an interior edge: an edge not joining two rim vertices. -/
 @[expose] def tIntEdgeB (u v : ℕ) : Bool := tEdgeB u v && !(decide (u < 3) && decide (v < 3))
 
-/-- One step towards the rim: rim vertices stay put. -/
+/-- One step toward the rim: rim vertices stay put. -/
 @[expose] def pstep (par : ℕ → ℕ) (z : ℕ) : ℕ := if z < 3 then z else par z
 
 /-- `x` is `z` or an ancestor of `z` in the forest `par`. -/

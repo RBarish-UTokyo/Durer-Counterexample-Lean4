@@ -8,7 +8,7 @@ public section
 # AllAxes: the protected region of an axis (`ax_protected`)
 
 `ax_protected_of_facts`: the statement `ax_protected`, proved from the point-indexing
-facts `PrivFacts` (to be supplied by `PointInj.lean`).
+facts `PrivFacts` (supplied by `PointInj.lean`).
 
 For a unit `u`, take `u' = ±u` in the closed upper hemisphere and its stereographic coordinate `ξ`
 (`axis_cover`); `i = ⌊ξ₁/h⌋`, `j = ⌊ξ₂/h⌋`.  The region consists of the four cells of the square
@@ -313,7 +313,7 @@ theorem ax_protected_of_facts (hP : PrivFacts) {u : E3} (hu : ‖u‖ = 1) :
         (prot_cells_cen_lat (m₁ := 2) (m₂ := 1) (by intro k hk h; interval_cases k <;> simp [sqCorner] at h ⊢ <;> omega))
     · exact prot_filter_card_le_two (ne_cl _ _ _ _) c01 (hcl _ _) (prot_not_apex_cen _ _) _ _
         (prot_cells_cen_lat (m₁ := 3) (m₂ := 2) (by intro k hk h; interval_cases k <;> simp [sqCorner] at h ⊢ <;> omega))
-    -- 5–8: v – lattice neighbours
+    -- 5–8: v – lattice neighbors
     · exact prot_filter_card_le_two (ne_ll _ _ _ _ (Or.inl (by omega))) (hcl _ _) (hcl _ _) (prot_not_apex_lat Ci Cj)
         ((i, j), 0) ((i, j - 1), 2)
         (prot_cells_lat_lat (by intro a b k hk h; interval_cases k <;> simp [sqCorner] at h ⊢ <;> omega)
@@ -346,7 +346,7 @@ theorem ax_protected_of_facts (hP : PrivFacts) {u : E3} (hu : ‖u‖ = 1) :
         (prot_not_apex_lat Di Dj) ((i, j), 2) ((i, j + 1), 0)
         (prot_cells_lat_lat (by intro a b k hk h; interval_cases k <;> simp [sqCorner] at h ⊢ <;> omega)
           (by simp only [ne_eq, Prod.mk.injEq]; omega))
-    -- 14–19: centres – rim corners
+    -- 14–19: centers – rim corners
     · exact prot_filter_card_le_two (ne_cl _ _ _ _) c10 (hcl _ _) (prot_not_apex_cen _ _) _ _
         (prot_cells_cen_lat (m₁ := 2) (m₂ := 1) (by intro k hk h; interval_cases k <;> simp [sqCorner] at h ⊢ <;> omega))
     · exact prot_filter_card_le_two (ne_cl _ _ _ _) c10 (hcl _ _) (prot_not_apex_cen _ _) _ _

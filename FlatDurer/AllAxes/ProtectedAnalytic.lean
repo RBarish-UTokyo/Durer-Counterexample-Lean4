@@ -8,8 +8,8 @@ public section
 # AllAxes: Gram and angle estimates for the cells near an axis
 
 All estimates are exact algebra on the stereographic coordinates.  With `M = 1 + X² + Y²` the
-centre factor and `σ² = 2h²/M²`, the legs `a = σ(P) − (1−δ)σ(m)` of a cell are a similarity up to
-`64h`, and the axis `σ(ξ)` with `ξ` near the centre is almost orthogonal to them.
+center factor and `σ² = 2h²/M²`, the legs `a = σ(P) − (1−δ)σ(m)` of a cell are a similarity up to
+`64h`, and the axis `σ(ξ)` with `ξ` near the center is almost orthogonal to them.
 -/
 
 namespace FlatDurer
@@ -274,7 +274,7 @@ theorem prot_leg_off {h δ X Y e₁ e₂ f₁ f₂ : ℝ} (hs : prot_Small h δ)
       _ ≤ h * 4 + h ^ 2 := by gcongr
       _ ≤ 5 * h := by nlinarith
 
-/-- The axis `σ(ξ)` is almost orthogonal to a leg when `ξ` is close to the corner and the centre. -/
+/-- The axis `σ(ξ)` is almost orthogonal to a leg when `ξ` is close to the corner and the center. -/
 theorem prot_leg_axis {h δ ξ₁ ξ₂ P₁ P₂ X Y : ℝ} (hs : prot_Small h δ) (hM9 : 1 + X ^ 2 + Y ^ 2 ≤ 9)
     (hP : (ξ₁ - P₁) ^ 2 + (ξ₂ - P₂) ^ 2 ≤ 16 * h ^ 2) (hm : (ξ₁ - X) ^ 2 + (ξ₂ - Y) ^ 2 ≤ 16 * h ^ 2) :
     inner ℝ (sig ξ₁ ξ₂) (sig P₁ P₂ - (1 - δ) • sig X Y) ^ 2 ≤
@@ -479,7 +479,7 @@ theorem prot_near_corner {h X ξ e : ℝ} (hpos : 0 < h) (hξ : |ξ - X| ≤ 2 *
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h1 2
   nlinarith
 
-theorem prot_near_centre {h X ξ : ℝ} (hξ : |ξ - X| ≤ 2 * h) : (ξ - X) ^ 2 ≤ 4 * h ^ 2 := by
+theorem prot_near_center {h X ξ : ℝ} (hξ : |ξ - X| ≤ 2 * h) : (ξ - X) ^ 2 ≤ 4 * h ^ 2 := by
   have : (ξ - X) ^ 2 ≤ (2 * h) ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hξ 2
   nlinarith
@@ -494,7 +494,7 @@ theorem prot_cell_good (a b : ℤ) (k : ℕ) {ξ₁ ξ₂ : ℝ} {u : E3} (hu : 
   set X := hh * ((a : ℝ) + 1 / 2) with hXd
   set Y := hh * ((b : ℝ) + 1 / 2) with hYd
   have hm : (ξ₁ - X) ^ 2 + (ξ₂ - Y) ^ 2 ≤ 16 * hh ^ 2 := by
-    have := prot_near_centre hξ₁; have := prot_near_centre hξ₂; have := sq_nonneg hh; linarith
+    have := prot_near_center hξ₁; have := prot_near_center hξ₂; have := sq_nonneg hh; linarith
   have hc : ∀ e₁ e₂ : ℝ, e₁ ^ 2 = 1 → e₂ ^ 2 = 1 →
       (ξ₁ - (X + hh * e₁ / 2)) ^ 2 + (ξ₂ - (Y + hh * e₂ / 2)) ^ 2 ≤ 16 * hh ^ 2 := by
     intro e₁ e₂ h1 h2

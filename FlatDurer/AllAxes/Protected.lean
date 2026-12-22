@@ -5,7 +5,7 @@ public import FlatDurer.AllAxes.ConstructionDefs
 public section
 
 /-!
-# AllAxes: towards `ax_protected`
+# AllAxes: toward `ax_protected`
 
 Generic part, proved here: a squeeze along an axis almost normal to a cell keeps the cell a good
 cell map (`prot_goodCellMap_squeeze`).  The Gram matrix changes by `-(1-s²) ⟪u,aᵢ⟫⟪u,aⱼ⟫`, the third column

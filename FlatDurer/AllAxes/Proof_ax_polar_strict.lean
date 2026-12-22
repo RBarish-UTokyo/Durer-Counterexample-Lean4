@@ -84,7 +84,7 @@ theorem polar_lat (i : Fin 8) {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a ≤ NN) (hb
       obtain rfl : b = -NN := by exact_mod_cast (show (b : ℝ) = -NN by linarith)
       simp [polarFace]
 
-/-- Centre points are strictly inside, with margin `6 dd`. -/
+/-- Center points are strictly inside, with margin `6 dd`. -/
 theorem polar_cen (i : Fin 8) {a b : ℤ} (ha0 : -NN ≤ a) (ha1 : a < NN) (hb0 : -NN ≤ b)
     (hb1 : b < NN) : inner ℝ (polarNrm i) (cenPt a b) - 6 ≤ -(6 * dd) := by
   have ha0' : -(NN : ℝ) ≤ a := by exact_mod_cast ha0

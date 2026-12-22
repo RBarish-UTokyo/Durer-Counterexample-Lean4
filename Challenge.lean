@@ -215,17 +215,20 @@ net. -/
     IsCap S n c → TiltLT S n c Φ → ∃ φ, IsNet (capFaces S n c) φ
 
 /-- Every convex cap unfolds once flattened enough: all sufficiently strong squeezes of the cap
-along its axis have a net.  Squeezing along `n` by `s` maps the half-space `c ≤ ⟪n, x⟫` to
-`s * c ≤ ⟪n, x⟫`. -/
+along its axis have a net.  The cutting plane `⟪n, x⟫ = c` meets the interior of the convex hull,
+so the cap is a proper part of the boundary.  Squeezing along `n` by `s` maps the half-space
+`c ≤ ⟪n, x⟫` to `s * c ≤ ⟪n, x⟫`. -/
 @[expose] def FlatCapSqueeze : Prop :=
   ∀ (S : Finset E3) (n : E3) (c : ℝ), IsTriangulatedPolytope S → ‖n‖ = 1 → IsCap S n c →
+    (interior (convexHull ℝ (S : Set E3)) ∩ {x | inner ℝ n x = c}).Nonempty →
     ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ s : ℝ, 0 < s → s ≤ s₀ →
       ∃ φ, IsNet (capFaces (squeezed S n s) n (s * c)) φ
 
-/-- The weakest form of `FlatCapSqueeze`: every convex cap has arbitrarily strong squeezes along
-its axis that have a net. -/
+/-- The weakest form of `FlatCapSqueeze`: every convex cap whose cutting plane meets the interior
+of the convex hull has arbitrarily strong squeezes along its axis that have a net. -/
 @[expose] def FlatCapSqueezeArbitrarilyFlat : Prop :=
   ∀ (S : Finset E3) (n : E3) (c : ℝ), IsTriangulatedPolytope S → ‖n‖ = 1 → IsCap S n c →
+    (interior (convexHull ℝ (S : Set E3)) ∩ {x | inner ℝ n x = c}).Nonempty →
     ∀ s₀ : ℝ, 0 < s₀ → ∃ s : ℝ, 0 < s ∧ s ≤ s₀ ∧
       ∃ φ, IsNet (capFaces (squeezed S n s) n (s * c)) φ
 

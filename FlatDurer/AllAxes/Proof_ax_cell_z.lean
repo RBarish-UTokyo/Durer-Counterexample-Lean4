@@ -7,7 +7,7 @@ public section
 /-!
 # AllAxes: every cell point lies strictly above the tangent plane at the south pole
 
-Corner rows are lattice points (on the unit sphere, `z > -1`) or centre points (`z ≥ -(1 - dd)`);
+Corner rows are lattice points (on the unit sphere, `z > -1`) or center points (`z ≥ -(1 - dd)`);
 interior rows are barycentric combinations up to `64 gg` (`PtInj.cellPoint_z`).
 -/
 
